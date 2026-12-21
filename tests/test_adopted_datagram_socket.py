@@ -266,7 +266,7 @@ async def test_cancelled_adoption_closes_only_the_socket_it_owns(family, stage):
         await asyncio.sleep(0)
         with socket.socket(family, socket.SOCK_DGRAM) as sender:
             sender.sendto(b"still owned by the caller", address)
-        data, _ = await asyncio.wait_for(loop.sock_recvfrom(replacement, 256), 1)
+        data = await asyncio.wait_for(loop.sock_recv(replacement, 256), 1)
         assert data == b"still owned by the caller"
     finally:
         transport.closeTransport()
